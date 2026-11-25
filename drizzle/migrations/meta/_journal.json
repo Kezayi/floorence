@@ -351,6 +351,13 @@
       "when": 1794066150268,
       "tag": "0049_finance_audit_view_pvit_details",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1795604192996,
+      "tag": "0050_tighten_settings_and_avatar_upload",
+      "breakpoints": true
     }
   ]
 }
