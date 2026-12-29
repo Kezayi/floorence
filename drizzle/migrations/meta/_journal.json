@@ -358,6 +358,13 @@
       "when": 1795604192996,
       "tag": "0050_tighten_settings_and_avatar_upload",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798580387862,
+      "tag": "0051_restrict_public_system_settings_read",
+      "breakpoints": true
     }
   ]
 }
