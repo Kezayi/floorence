@@ -24,6 +24,7 @@ export type Database = {
           total_tokens: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completion_tokens?: number | null
           created_at?: string | null
@@ -55,6 +56,7 @@ export type Database = {
           target_user_email: string | null
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action_type: string
           created_at?: string
@@ -83,6 +85,7 @@ export type Database = {
           updated_at: string | null
           value_bool: boolean | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string | null
@@ -128,6 +131,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           author_country_code?: string | null
           author_name: string
@@ -228,6 +232,7 @@ export type Database = {
           reason: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           canonical_relation_link: string
           created_at?: string
@@ -266,6 +271,7 @@ export type Database = {
           resolved_by: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           decision?: string | null
@@ -322,6 +328,7 @@ export type Database = {
           tone: string
           usage_count: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           content: string
@@ -362,6 +369,7 @@ export type Database = {
           memorial_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -419,6 +427,7 @@ export type Database = {
           memorial_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -470,6 +479,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_at?: string
           confirmed_by: string
@@ -557,6 +567,7 @@ export type Database = {
           requested_by: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           is_demo?: boolean | null
@@ -688,6 +699,7 @@ export type Database = {
           total_posts: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           biography?: string | null
           birth_date?: string | null
@@ -823,6 +835,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           candle_count?: number | null
@@ -881,6 +894,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           civility?: string | null
@@ -930,13 +944,14 @@ export type Database = {
           source_updated_at: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           canonical_memorial_id: string
           chunk_index?: number
           content: string
           embedding?: string | null
           embedding_model?: string | null
-          fts?: unknown
+          fts?: never
           id?: string
           indexed_at?: string
           memorial_id: string
@@ -952,7 +967,7 @@ export type Database = {
           content?: string
           embedding?: string | null
           embedding_model?: string | null
-          fts?: unknown
+          fts?: never
           id?: string
           indexed_at?: string
           memorial_id?: string
@@ -972,6 +987,7 @@ export type Database = {
           id: string
           memorial_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           chunks?: number | null
@@ -996,6 +1012,7 @@ export type Database = {
           relation_id: string
           revoked_at: string | null
         }
+        ComputedFields: never
         Insert: {
           confirmer_id: string
           created_at?: string
@@ -1028,6 +1045,7 @@ export type Database = {
           unit_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1055,6 +1073,7 @@ export type Database = {
           route: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device?: string
@@ -1087,6 +1106,7 @@ export type Database = {
           tokens_context: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           answer?: string | null
           created_at?: string
@@ -1120,6 +1140,7 @@ export type Database = {
           suggested_relation: string | null
           target_memorial_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           created_by_ai?: boolean | null
@@ -1196,6 +1217,7 @@ export type Database = {
           event_type: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: Json | null
@@ -1217,15 +1239,16 @@ export type Database = {
           key: string
           updated_at: string
           updated_by: string | null
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           id?: string
           key: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           description?: string | null
@@ -1233,7 +1256,7 @@ export type Database = {
           key?: string
           updated_at?: string
           updated_by?: string | null
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1249,6 +1272,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1302,6 +1326,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1334,6 +1359,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           candle_count?: number | null
@@ -1374,6 +1400,7 @@ export type Database = {
           success_rate: number | null
           total: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       backoffice_humanity_index: {
@@ -1384,6 +1411,7 @@ export type Database = {
           inference_bonus: number | null
           memorial_id: string | null
         }
+        ComputedFields: never
         Insert: {
           density_score?: never
           gesture_score?: never
@@ -1406,6 +1434,7 @@ export type Database = {
           display_name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           display_name?: string | null
@@ -1429,6 +1458,7 @@ export type Database = {
           relation_category: string | null
           relation_link: string | null
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           author_photo_url?: string | null
@@ -1479,6 +1509,7 @@ export type Database = {
           success_rate_percent: number | null
           total_reunions: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_dashboard_stats: {
@@ -1503,6 +1534,7 @@ export type Database = {
           total_users: number | null
           visible_posts: number | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_pending_reconciliation: {
@@ -1516,6 +1548,7 @@ export type Database = {
           payer_phone: string | null
           status: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_public_memorials: {
@@ -1552,6 +1585,7 @@ export type Database = {
           total_posts: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           biography?: string | null
           birth_date?: string | null
@@ -1650,6 +1684,7 @@ export type Database = {
           total_memorials: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
       v_unified_lineages: {
@@ -1660,6 +1695,7 @@ export type Database = {
           name_2: string | null
           relation_type: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "memorial_relations_memorial_id_1_fkey"
@@ -1707,7 +1743,10 @@ export type Database = {
       }
     }
     Functions: {
-      admin_force_validate_all_suggestions: { Args: never; Returns: Json }
+      admin_force_validate_all_suggestions: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_merge_memorial: {
         Args: { master_id: string; source_id: string }
         Returns: Json
@@ -1717,8 +1756,14 @@ export type Database = {
         Args: { p_ebilling_ref: string; p_transaction_id: string }
         Returns: Json
       }
-      disable_contributions_after_funeral: { Args: never; Returns: undefined }
-      expire_orphan_stale_transactions: { Args: never; Returns: number }
+      disable_contributions_after_funeral: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      expire_orphan_stale_transactions: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       fulfill_payment_success: {
         Args: {
           p_ebilling_transaction_id?: string
@@ -1733,7 +1778,7 @@ export type Database = {
         Returns: string
       }
       generate_suggested_links:
-        | { Args: never; Returns: undefined }
+        | { Args: Record<PropertyKey, never>; Returns: undefined }
         | {
             Args: { p_memorial_id_1?: string; p_memorial_id_2?: string }
             Returns: undefined
@@ -1884,7 +1929,10 @@ export type Database = {
           status: string
         }[]
       }
-      get_viewer_relational_eligibility: { Args: never; Returns: boolean }
+      get_viewer_relational_eligibility: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       get_viewer_relational_eligibility_for: {
         Args: { p_memorial_id: string }
         Returns: boolean
@@ -1936,7 +1984,10 @@ export type Database = {
           similarity: number
         }[]
       }
-      migrate_to_secure_slugs: { Args: never; Returns: undefined }
+      migrate_to_secure_slugs: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       moderate_guestbook_post: {
         Args: { p_decision: string; p_post_id: string }
         Returns: undefined
@@ -1976,7 +2027,7 @@ export type Database = {
           vec_rank: number
         }[]
       }
-      rag_index_stats: { Args: never; Returns: Json }
+      rag_index_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       rag_norm: { Args: { t: string }; Returns: string }
       rag_reindex_memorial: { Args: { p_memorial_id: string }; Returns: number }
       rag_set_embeddings: {
@@ -1993,7 +2044,7 @@ export type Database = {
         Args: { p_detail?: string; p_post_id: string; p_reason: string }
         Returns: Json
       }
-      show_limit: { Args: never; Returns: number }
+      show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       transfer_memorial_ownership: {
         Args: { p_memorial_id: string; p_new_owner_id: string }
