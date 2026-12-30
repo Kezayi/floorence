@@ -1,6 +1,6 @@
 import { useMemo, useState, memo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { TreePine, Plus } from "lucide-react";
+import { TreePine, Plus, ArrowUpDown, Network } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { fetchResolvedGraph } from "@/lib/resolvedGraphs";
 import { useAuth } from "@/contexts/AuthContext";
@@ -12,6 +12,7 @@ import { reservePortrait } from "@/lib/demoAvatars";
 import { resolveContributorPhotos } from "@/lib/contributorPhotos";
 
 import { classifyRelation, type ViewFilter } from "./lineage/lineageConstants";
+import { placeKinshipNode, generationLabel, KINSHIP_COPY, type KinshipMode } from "./lineage/kinshipViews";
 import Photo from "@/components/ui/Photo";
 import LineageNodeCard, { type TreeNode } from "./lineage/LineageNodeCard";
 import LineageGenerationRow from "./lineage/LineageGenerationRow";
@@ -22,9 +23,17 @@ interface LineageTreeProps {
   deceasedName: string;
   deceasedPhoto?: string | null;
   isOwner: boolean;
+  /** arbre = blood kindred (default) ; lignage = direct line ; genealogie = filiation + alliances */
+  mode?: KinshipMode;
 }
 
-const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: LineageTreeProps) => {
+const MODE_ICONS = { arbre: TreePine, lignage: ArrowUpDown, genealogie: Network } as const;
+
+const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner, mode = "arbre" }: LineageTreeProps) => {
+  const copy = KINSHIP_COPY[mode];
+  const ModeIcon = MODE_ICONS[mode];
+  // Genealogy needs alliances too: the lineage endpoint excludes them server-side.
+  const graphKind = mode === "genealogie" ? "relations" as const : "lineage" as const;
   const deceasedGender = inferGender(deceasedName.split(" ")[0]);
   const { user } = useAuth();
   const isAuthenticated = !!user;
@@ -36,11 +45,11 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
 
   // 1. Fetch consolidated lineage (M2.3G) — biological only, resolved identities
   const { data: lineageRaw, isLoading: loadingRelations } = useQuery({
-    queryKey: ["lineage-tree-relations", memorialId],
+    queryKey: [graphKind === "lineage" ? "lineage-tree-relations" : "genealogy-tree-relations", memorialId],
     enabled: isValidUUID,
     staleTime: 2 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
-    queryFn: () => fetchResolvedGraph(memorialId, "lineage", ["accepted", "pending"]),
+    queryFn: () => fetchResolvedGraph(memorialId, graphKind, ["accepted", "pending"]),
   });
 
   const interMemorialNodes = useMemo(() => {
@@ -109,12 +118,13 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
     // Filter: only include posts whose relation_link classifies as lineage
     const lineagePosts = Array.from(authorMap.values())
       .filter(post => {
-        const classified = classifyRelation(post.relation_link || post.relation_category);
-        return classified.isLineage;
+        const relation = post.relation_link || post.relation_category;
+        // The family tree keeps its historical rule (blood only); the other views follow their own placement.
+        return mode === "arbre" ? classifyRelation(relation).isLineage : placeKinshipNode(mode, relation) !== null;
       });
 
     return { lineagePosts };
-  }, [rawTributes]);
+  }, [rawTributes, mode]);
 
   const tributeNodesFinal = useMemo(() => {
     const posts = tributeNodes?.lineagePosts || [];
@@ -152,27 +162,15 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
     const alliance: TreeNode[] = [];
 
     allNodes.forEach(r => {
-      const classified = classifyRelation(r.relation);
-      // For memorial relations, DB is_lineage takes precedence
-      const dbLineage = "isLineageFromDb" in r ? (r as any).isLineageFromDb : true;
-      const isLineage = dbLineage && classified.isLineage;
-
-      const node: TreeNode = {
-        ...r,
-        generation: classified.generation,
-        linkStyle: isLineage ? classified.linkStyle : "alliance",
-      };
-
-      if (isLineage) {
-        lineage.push(node);
-      } else if (classified.linkStyle === "alliance" || !dbLineage) {
-        // Alliance nodes shown at generation 0 (pivot level)
-        alliance.push({ ...node, generation: 0 });
-      }
+      const placement = placeKinshipNode(mode, r.relation);
+      if (!placement) return;
+      const node: TreeNode = { ...r, generation: placement.generation, linkStyle: placement.linkStyle };
+      // "pivot" = beside the Cujus (spouses, in-laws of the same generation)
+      (placement.slot === "row" ? lineage : alliance).push(node);
     });
 
     return { lineageNodes: lineage, allianceNodes: alliance };
-  }, [allNodes]);
+  }, [allNodes, mode]);
 
   // Apply view filter
   const filteredNodes = useMemo(() => {
@@ -255,25 +253,24 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 mb-1">
-            <TreePine className="w-5 h-5 text-foreground/70" />
-            Arbre de lignage
+            <ModeIcon className="w-5 h-5 text-foreground/70" aria-hidden="true" />
+            {copy.title}
           </h3>
           <p className="font-serif text-muted-foreground text-sm">
-            La lignée de {deceasedName}
+            {copy.subtitle(deceasedName)}
           </p>
         </div>
         {!isEmpty && (
-          <LineageViewFilter value={viewFilter} onChange={setViewFilter} />
+          <LineageViewFilter value={viewFilter} onChange={setViewFilter} completeLabel={copy.completeLabel} />
         )}
       </div>
 
       {isEmpty ? (
         <div className="bg-muted/30 border border-border rounded-sm p-10 text-center">
-          <TreePine className="w-10 h-10 mx-auto text-muted-foreground/40 mb-4" />
-          <h4 className="text-lg font-serif mb-2">Aucune racine plantée</h4>
+          <ModeIcon className="w-10 h-10 mx-auto text-muted-foreground/40 mb-4" aria-hidden="true" />
+          <h4 className="text-lg font-serif mb-2">{copy.emptyTitle}</h4>
           <p className="text-sm text-muted-foreground font-serif max-w-md mx-auto mb-3">
-            Cet arbre attend ses premières branches. Les liens de parenté directe 
-            (parents, enfants, conjoints) viendront dessiner la lignée.
+            {copy.emptyText}
           </p>
           {isOwner && (
             <p className="text-xs text-muted-foreground/60 font-sans italic flex items-center justify-center gap-1">
@@ -286,6 +283,19 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
           </p>
         </div>
       ) : (
+        <>
+        {mode === "lignage" && lineageNodes.some(n => n.generation <= -2) && (
+          <p className="text-xs text-muted-foreground font-sans italic">
+            Côté paternel ou maternel non précisé : les liens déclarés ne le disent pas, la ligne est donc présentée sans distinction de branche.
+          </p>
+        )}
+        {mode === "genealogie" && (
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-sans text-muted-foreground" aria-label="Légende des liens">
+            <li className="flex items-center gap-2"><span className="w-3 h-3 rounded-full border border-lineage-direct" aria-hidden="true" />Lien de sang direct</li>
+            <li className="flex items-center gap-2"><span className="w-3 h-3 rounded-full border border-lineage-extended" aria-hidden="true" />Famille élargie</li>
+            <li className="flex items-center gap-2"><span className="w-3 h-3 rounded-full border border-lineage-alliance" aria-hidden="true" />Alliance</li>
+          </ul>
+        )}
         <div className="relative gpu-accelerated">
           {/* Central vertical line — light gray, minimalist */}
           <div
@@ -308,6 +318,7 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
               currentUserId={user?.id}
               animDelay={600 + (arr.length - 1 - i) * 180}
               treePosition="branch"
+              label={generationLabel(mode, gen)}
               deceasedGender={deceasedGender}
             />
           ))}
@@ -396,10 +407,12 @@ const LineageTree = memo(({ memorialId, deceasedName, deceasedPhoto, isOwner }: 
               currentUserId={user?.id}
               animDelay={200 + i * 180}
               treePosition="root"
+              label={generationLabel(mode, gen)}
               deceasedGender={deceasedGender}
             />
           ))}
         </div>
+        </>
       )}
     </div>
   );

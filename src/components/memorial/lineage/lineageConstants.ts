@@ -157,7 +157,7 @@ export const classifyRelation = (relation: string | null | undefined): Classifie
     return { generation: 2, isLineage: true, linkStyle: "extended", pillar: "elargie" };
   }
   // Children (1)
-  if (CHILD_RELATIONS.some(c => lower.includes(c)) && !lower.includes("petit") && !lower.includes("belle")) {
+  if (CHILD_RELATIONS.some(c => lower.includes(c)) && !lower.includes("petit") && !lower.includes("belle") && !lower.includes("beau")) {
     return { generation: 1, isLineage: true, linkStyle: "blood", pillar: "nucleaire" };
   }
   // Neveux & Nièces (1, same level as children)

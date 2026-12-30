@@ -4,6 +4,7 @@ import { type ViewFilter, VIEW_FILTER_LABELS } from "./lineageConstants";
 interface LineageViewFilterProps {
   value: ViewFilter;
   onChange: (v: ViewFilter) => void;
+  completeLabel?: string;
 }
 
 const FILTER_ICONS: Record<ViewFilter, typeof ArrowUp> = {
@@ -12,7 +13,7 @@ const FILTER_ICONS: Record<ViewFilter, typeof ArrowUp> = {
   complete: Users,
 };
 
-const LineageViewFilter = ({ value, onChange }: LineageViewFilterProps) => {
+const LineageViewFilter = ({ value, onChange, completeLabel }: LineageViewFilterProps) => {
   const filters: ViewFilter[] = ["complete", "ascendance", "descendance"];
 
   return (
@@ -23,6 +24,8 @@ const LineageViewFilter = ({ value, onChange }: LineageViewFilterProps) => {
         return (
           <button
             key={f}
+            type="button"
+            aria-pressed={isActive}
             onClick={() => onChange(f)}
             className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-sans rounded-sm transition-all ${
               isActive
@@ -31,7 +34,7 @@ const LineageViewFilter = ({ value, onChange }: LineageViewFilterProps) => {
             }`}
           >
             <Icon className="w-3 h-3" />
-            {VIEW_FILTER_LABELS[f]}
+            {f === "complete" && completeLabel ? completeLabel : VIEW_FILTER_LABELS[f]}
           </button>
         );
       })}

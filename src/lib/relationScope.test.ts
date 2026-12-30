@@ -114,7 +114,7 @@ describe("buildRelationalScope", () => {
 
   it("signale un lignage indisponible sans l'assimiler à zéro lien", () => {
     const s = buildRelationalScope({ ...base, lineageCount: null });
-    const u = s.find((x) => x.source === "Arbre de lignage");
+    const u = s.find((x) => x.source === "Arbre familial");
     expect(u?.kind).toBe("unsubstantiated");
     expect(u?.text).toBe("Lignage indisponible.");
   });

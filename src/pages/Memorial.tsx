@@ -30,7 +30,7 @@ import RelationshipMaillage from "@/components/memorial/RelationshipMaillage";
 import LineageTree from "@/components/memorial/LineageTree";
 import SecureDataDisplay from "@/components/memorial/SecureDataDisplay";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Heart, ChevronLeft, Calendar, Book, GitBranch, TreePine, Link2 } from "lucide-react";
+import { Heart, ChevronLeft, Calendar, Book, GitBranch, TreePine, Link2, ArrowUpDown, Network } from "lucide-react";
 import { useMemorials } from "@/contexts/MemorialsContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -873,7 +873,7 @@ const MemorialInner = () => {
 
         <div className="divider-elegant" />
 
-        {/* Tabs Content — NAV-P1 : Hommage · Maillage · Lignage · Inférences · Événements */}
+        {/* Tabs Content — NAV-P1 : Hommage · Maillage · Arbre familial · Lignage · Généalogie · Inférences · Événements */}
         {(() => {
           // NAV-P1-C : l'avis de décès et les actions du créateur ne dépendent plus de la date des obsèques.
           // Les événements à venir restent filtrés par GatheringsCalendar ; publication/confidentialité inchangées.
@@ -891,7 +891,15 @@ const MemorialInner = () => {
               </TabsTrigger>
               <TabsTrigger value="lineage" onMouseEnter={() => prefetchTab("lineage")} className="rounded-none border-b-2 border-transparent data-[state=active]:border-champagne data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:font-medium text-muted-foreground px-4 md:px-6 py-3 font-sans flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <TreePine className="w-4 h-4" aria-hidden="true" />
+                <span>Arbre familial</span>
+              </TabsTrigger>
+              <TabsTrigger value="lignage" onMouseEnter={() => prefetchTab("lineage")} className="rounded-none border-b-2 border-transparent data-[state=active]:border-champagne data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:font-medium text-muted-foreground px-4 md:px-6 py-3 font-sans flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <ArrowUpDown className="w-4 h-4" aria-hidden="true" />
                 <span>Lignage</span>
+              </TabsTrigger>
+              <TabsTrigger value="genealogie" className="rounded-none border-b-2 border-transparent data-[state=active]:border-champagne data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:font-medium text-muted-foreground px-4 md:px-6 py-3 font-sans flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <Network className="w-4 h-4" aria-hidden="true" />
+                <span>Généalogie</span>
               </TabsTrigger>
               <TabsTrigger value="inferences" className="rounded-none border-b-2 border-transparent data-[state=active]:border-champagne data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:font-medium text-muted-foreground px-4 md:px-6 py-3 font-sans flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <Link2 className="w-4 h-4" aria-hidden="true" />
@@ -1022,6 +1030,30 @@ const MemorialInner = () => {
             <TabsContent value="lineage" className="mt-0 premium-panel">
               <div className="max-w-3xl">
                 <LineageTree
+                  memorialId={memorial.id}
+                  deceasedName={safeName}
+                  deceasedPhoto={bestPhoto}
+                  isOwner={isOwner}
+                />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="lignage" className="mt-0 premium-panel">
+              <div className="max-w-3xl">
+                <LineageTree
+                  mode="lignage"
+                  memorialId={memorial.id}
+                  deceasedName={safeName}
+                  deceasedPhoto={bestPhoto}
+                  isOwner={isOwner}
+                />
+              </div>
+            </TabsContent>
+
+            <TabsContent value="genealogie" className="mt-0 premium-panel">
+              <div className="max-w-3xl">
+                <LineageTree
+                  mode="genealogie"
                   memorialId={memorial.id}
                   deceasedName={safeName}
                   deceasedPhoto={bestPhoto}

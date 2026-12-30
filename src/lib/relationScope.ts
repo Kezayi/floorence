@@ -116,13 +116,13 @@ export function buildRelationalScope(input: ScopeInput): ScopeStatement[] {
     statements.push({
       kind: "unsubstantiated",
       text: "Lignage indisponible.",
-      source: "Arbre de lignage",
+      source: "Arbre familial",
     });
   } else if (input.lineageCount > 0) {
     statements.push({
       kind: "declaration",
       text: `Dont ${input.lineageCount} lien${input.lineageCount > 1 ? "s" : ""} de lignée accepté${input.lineageCount > 1 ? "s" : ""}.`,
-      source: "Arbre de lignage",
+      source: "Arbre familial",
     });
   }
 

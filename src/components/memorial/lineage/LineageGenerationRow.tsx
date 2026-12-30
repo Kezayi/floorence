@@ -12,6 +12,8 @@ interface LineageGenerationRowProps {
   animDelay?: number;
   treePosition?: TreePosition;
   deceasedGender?: 'male' | 'female';
+  /** Overrides the default generation label (per kinship view) */
+  label?: string;
 }
 
 const LineageGenerationRow = memo(({
@@ -22,8 +24,9 @@ const LineageGenerationRow = memo(({
   animDelay = 0,
   treePosition = "trunk",
   deceasedGender = 'male',
+  label: labelOverride,
 }: LineageGenerationRowProps) => {
-  const label = GENERATION_LABELS[generation] || "Famille";
+  const label = labelOverride || GENERATION_LABELS[generation] || "Famille";
 
   // All connectors use the unified light gray
   const lineColor = "bg-lineage-connector";
